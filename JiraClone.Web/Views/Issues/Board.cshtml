@@ -1,0 +1,36 @@
+﻿@model Dictionary<JiraClone.Web.Models.IssueStatus, List<JiraClone.Web.Models.Issue>>
+
+<h1>Board</h1>
+
+<div style="display: flex; gap: 20px;">
+    @foreach (var column in Model)
+    {
+        <div style="flex: 1; background: #f4f4f4; padding: 10px; border-radius: 8px;">
+            <h3>@column.Key</h3>
+            @foreach (var issue in column.Value)
+            {
+                <div style="background: white; padding: 10px; margin-bottom: 10px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <strong>@issue.Title</strong>
+                    <p style="font-size: 0.9em; color: #666;">@issue.Project?.Name</p>
+
+                    <form asp-action="UpdateStatus" method="post">
+                        <input type="hidden" name="id" value="@issue.Id" />
+                        <select name="newStatus" onchange="this.form.submit()">
+                            @foreach (var status in Enum.GetValues<JiraClone.Web.Models.IssueStatus>())
+                            {
+                                if (status == issue.Status)
+                                {
+                                    <option value="@status" selected>@status</option>
+                                }
+                                else
+                                {
+                                    <option value="@status">@status</option>
+                                }
+                            }
+                        </select>
+                    </form>
+                </div>
+            }
+        </div>
+    }
+</div>

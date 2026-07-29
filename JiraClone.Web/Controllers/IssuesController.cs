@@ -148,6 +148,30 @@ public class IssuesController : Controller
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
+    public async Task<IActionResult> Board()
+    {
+        var issues = await _context.Issues.Include(i => i.Project).ToListAsync();
+
+        var model = new Dictionary<JiraClone.Web.Models.IssueStatus, List<JiraClone.Web.Models.Issue>>
+    {
+        { JiraClone.Web.Models.IssueStatus.Todo, issues.Where(i => i.Status == JiraClone.Web.Models.IssueStatus.Todo).ToList() },
+        { JiraClone.Web.Models.IssueStatus.InProgress, issues.Where(i => i.Status == JiraClone.Web.Models.IssueStatus.InProgress).ToList() },
+        { JiraClone.Web.Models.IssueStatus.Done, issues.Where(i => i.Status == JiraClone.Web.Models.IssueStatus.Done).ToList() }
+    };
+
+        return View(model);
+    }
+    [HttpPost]
+    public async Task<IActionResult> UpdateStatus(int id, JiraClone.Web.Models.IssueStatus newStatus)
+    {
+        var issue = await _context.Issues.FindAsync(id);
+        if (issue == null) return NotFound();
+
+        issue.Status = newStatus;
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Board));
+    }
 
     private bool IssueExists(int? id)
     {
