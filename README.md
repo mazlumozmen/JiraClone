@@ -1,27 +1,27 @@
 # JiraClone
 
-Basit bir proje ve görev yönetim uygulaması. Jira'dan ilham alınarak, ASP.NET Core MVC ile geliştirilmiştir. Kullanıcılar proje oluşturabilir, projelere görev (issue) ekleyebilir ve görevleri bir Kanban board üzerinden takip edebilir.
+A simple project and task management application inspired by Jira, built with ASP.NET Core MVC. Users can create projects, add issues to those projects, and track them through a Kanban board.
 
-Bu proje, ASP.NET Core MVC, Entity Framework Core ve ASP.NET Core Identity ile full-stack web geliştirme pratiği yapmak amacıyla geliştirilmiştir.
+This project was built as a hands-on learning exercise in full-stack web development using ASP.NET Core MVC, Entity Framework Core, and ASP.NET Core Identity.
 
-## Özellikler
+## Features
 
-- 🔐 Kullanıcı kayıt/giriş sistemi (ASP.NET Core Identity)
-- 📁 Proje oluşturma, listeleme, düzenleme, silme
-- ✅ Görev (issue) oluşturma, düzenleme, silme
-- 📌 Görev durumları: Todo / In Progress / Done
-- 📋 Kanban board görünümü ile görevleri durumlarına göre görüntüleme ve güncelleme
-- 🔒 Sadece giriş yapmış kullanıcılar proje/görev oluşturabilir
+- 🔐 User registration and login (ASP.NET Core Identity)
+- 📁 Create, list, edit, and delete projects
+- ✅ Create, edit, and delete issues
+- 📌 Issue statuses: Todo / In Progress / Done
+- 📋 Kanban board view to track and update issue statuses
+- 🔒 Only authenticated users can create projects/issues
 
-## Kullanılan Teknolojiler
+## Tech Stack
 
 - **Backend:** ASP.NET Core MVC (.NET 8)
 - **ORM:** Entity Framework Core
-- **Veritabanı:** SQLite
-- **Kimlik Doğrulama:** ASP.NET Core Identity
+- **Database:** SQLite
+- **Authentication:** ASP.NET Core Identity
 - **Frontend:** Razor Views, Bootstrap
 
-## Proje Yapısı
+## Project Structure
 
 ```
 JiraClone/
@@ -42,61 +42,61 @@ JiraClone/
 └── JiraClone.sln
 ```
 
-## Kurulum
+## Getting Started
 
-### Gereksinimler
+### Prerequisites
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download) (veya üzeri)
+- [.NET 8 SDK](https://dotnet.microsoft.com/download) (or later)
 
-### Adımlar
+### Setup
 
-1. Repoyu klonla:
+1. Clone the repository:
    ```bash
-   git clone https://github.com/KULLANICI_ADIN/JiraClone.git
+   git clone https://github.com/YOUR_USERNAME/JiraClone.git
    cd JiraClone/JiraClone.Web
    ```
 
-2. Gerekli paketleri yükle:
+2. Restore dependencies:
    ```bash
    dotnet restore
    ```
 
-3. Veritabanını oluştur:
+3. Apply migrations to create the database:
    ```bash
    dotnet ef database update
    ```
 
-4. Uygulamayı çalıştır:
+4. Run the application:
    ```bash
    dotnet run
    ```
 
-5. Tarayıcıda aç:
+5. Open in your browser:
    ```
    http://localhost:5211
    ```
 
-## Kullanım
+## Usage
 
-1. **Kayıt Ol** ile bir hesap oluştur
-2. **Projects** sekmesinden yeni bir proje oluştur
-3. **Issues** sekmesinden projene görevler ekle
-4. **Board** sayfasından görevlerini Kanban board üzerinde takip et, durumlarını güncelle
+1. **Register** for an account
+2. Create a new project under **Projects**
+3. Add issues to your project under **Issues**
+4. Track and update issue statuses on the **Board** page
 
-## Ekran Görüntüleri
+## Screenshots
 
 
 
-## Yol Haritası
+## Roadmap
 
-- [x] Kullanıcı auth sistemi
-- [x] Proje CRUD
-- [x] Görev CRUD
-- [x] Kanban board (temel versiyon)
-- [ ] Drag & drop ile durum değiştirme
-- [ ] Görev atama (assignee) seçimi için kullanıcı dropdown'ı
-- [ ] Deploy (Azure / Railway)
+- [x] User authentication
+- [x] Project CRUD
+- [x] Issue CRUD
+- [x] Basic Kanban board
+- [ ] Drag & drop status updates
+- [ ] Assignee selection via user dropdown
+- [ ] Deployment (Azure / Railway)
 
-## Lisans
+## License
 
-Bu proje kişisel öğrenme ve portfolyo amacıyla geliştirilmiştir.
+This project was built for personal learning and portfolio purposes.
